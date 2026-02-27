@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  logback.xml – Two-destination logging configuration
+    1. Console  – coloured, human-readable output
+    2. File     – rolling daily log, kept for 30 days (logs/app.log)
+  Application Insights (SDK 3.x) auto-instruments SLF4J/Logback.
+  No Logback appender is needed – logs are captured by the AI agent directly.
+-->
+<configuration>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         Properties
+    ══════════════════════════════════════════════════════════════════════ -->
+    <property name="LOG_DIR"     value="logs"/>
+    <property name="LOG_FILE"    value="${LOG_DIR}/app.log"/>
+    <property name="MAX_HISTORY" value="30"/>  <!-- days to retain rolled files -->
+
+    <!-- Shared pattern: timestamp  level  logger  thread  message -->
+    <property name="CONSOLE_PATTERN"
+              value="%cyan(%d{yyyy-MM-dd HH:mm:ss.SSS}) %highlight(%-5level) %logger{36} [%thread] - %msg%n"/>
+    <property name="FILE_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{36} [%thread] - %msg%n"/>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         1. Console Appender
+    ══════════════════════════════════════════════════════════════════════ -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         2. Rolling File Appender
+            Active file : logs/app.log
+            Rolled files: logs/app.2025-01-01.log (daily rotation)
+    ══════════════════════════════════════════════════════════════════════ -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE}</file>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- Roll daily; keep 30 days; cap total size at 1 GB -->
+            <fileNamePattern>${LOG_DIR}/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>${MAX_HISTORY}</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>${FILE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ══════════════════════════════════════════════════════════════════
+         Root logger – Console + File only.
+         Application Insights 3.x agent captures logs automatically.
+    ══════════════════════════════════════════════════════════════════════ -->
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>

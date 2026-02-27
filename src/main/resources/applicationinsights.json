@@ -1,0 +1,26 @@
+{
+  "_comment": [
+    "Application Insights configuration for the Java SDK 3.x (runtime-attach).",
+    "The connection string is found in Azure Portal:",
+    "  Application Insights → Overview → Connection String",
+    "",
+    "Environment variable override (takes precedence over this file):",
+    "  APPLICATIONINSIGHTS_CONNECTION_STRING=InstrumentationKey=<your-key>"
+  ],
+
+  "connectionString": "",
+
+  "instrumentation": {
+    "logging": {
+      "level": "INFO"
+    }
+  },
+
+  "sampling": {
+    "percentage": 100
+  },
+
+  "selfDiagnostics": {
+    "level": "WARN"
+  }
+}

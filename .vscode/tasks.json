@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "mvn: compile",
+      "type": "shell",
+      "command": "./mvnw.cmd compile",
+      "group": "build",
+      "problemMatcher": ["$java"],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "mvn: package (fat jar)",
+      "type": "shell",
+      "command": "./mvnw.cmd package -DskipTests",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$java"],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "mvn: run (exec:java)",
+      "type": "shell",
+      "command": "./mvnw.cmd compile exec:java -Dexec.mainClass=com.example.App",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "run: fat jar",
+      "type": "shell",
+      "command": "java -jar target/java-logs-appinsights-1.0.0.jar",
+      "dependsOn": "mvn: package (fat jar)",
+      "group": "test",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}

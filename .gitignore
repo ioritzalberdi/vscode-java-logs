@@ -1,0 +1,16 @@
+# Compiled output
+target/
+*.class
+
+# Log files produced at runtime
+logs/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
